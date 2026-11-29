@@ -76,12 +76,15 @@ A cloud-connected Alexa Smart Home Skill may require an AWS Lambda endpoint, acc
 - Keep local lighting control functional when internet or Alexa services are unavailable.
 - Do not advertise a feature as implemented until firmware, server and client behavior have been tested together.
 
-## Delivery order
+## Parallel delivery model
 
-1. Define versioned device/API message contracts and capability reporting.
-2. Build the Pi server and device connection/status layer.
-3. Implement ESP32 LED control and safe configuration.
-4. Add ESP8266 bridge and UNO UART sensor integration.
-5. Connect the web dashboard to real APIs.
-6. Build Android and Windows clients against the same API.
-7. Add Alexa integration after local commands, authentication and device state are stable.
+All platform tracks are developed concurrently against the shared protocol contract. No platform is required to wait for another to begin implementation.
+
+1. Keep `docs/PROTOCOL-V1.md` synchronized across platform branches.
+2. Each branch owns its implementation and its own CI/build workflow.
+3. Contract CI runs on pushes and pull requests for every platform branch.
+4. Platform-specific build/test jobs are added as each branch commits its real project manifest and toolchain configuration; the current CI is a contract-validation baseline, not a claim that all application binaries already build.
+5. Integrate through pull requests into `main`; run cross-platform integration tests before release.
+6. Breaking protocol changes require a reviewed version bump and coordinated migration across all tracks.
+
+The web Pages deployment workflow remains separate and continues to deploy the `client/` directory from `main`.
