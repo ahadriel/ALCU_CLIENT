@@ -1,0 +1,66 @@
+name: ALCU Contract CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: alcu-contract-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract-validation:
+    name: Validate shared protocol
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate protocol contract
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          path = Path("docs/PROTOCOL-V1.md")
+          if not path.is_file():
+              sys.exit("Missing docs/PROTOCOL-V1.md — sync the shared contract from main.")
+
+          text = path.read_text(encoding="utf-8")
+          required = [
+              "# ALCU Shared Protocol — Version 1",
+              "alcu/v1",
+              "/api/v1",
+              "/ws/v1",
+              "ESP8266",
+              "UNO",
+              "Security and resilience",
+              "Compatibility policy",
+          ]
+          missing = [item for item in required if item not in text]
+          if missing:
+              sys.exit("Protocol contract is incomplete; missing: " + ", ".join(missing))
+
+          if not re.search(r"Protocol version:\s*\x60?1\x60?", text):
+              sys.exit("Protocol version 1 declaration was not found.")
+
+          print("ALCU Protocol v1 contract checks passed.")
+          PY
+
+      - name: Check platform source presence
+        shell: bash
+        run: |
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "This workflow validates the shared contract on every platform branch."
+          echo "Platform-specific build jobs will be enabled when each branch's toolchain and project manifest are committed."
