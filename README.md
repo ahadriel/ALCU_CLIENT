@@ -33,15 +33,11 @@ It is **not** the network server and it does **not** drive the main ceiling or T
 
 ## Data path
 
-```mermaid
-flowchart LR
-  S[Attached sensors] --> READ[Sampling + filtering]
-  IO[Auxiliary I/O] <--> CTRL[Input/output controller]
-  READ --> PACK[UART frame encoder]
-  CTRL --> PACK
-  PACK <-->|Serial link| ESP[NodeMCU ESP8266]
-  ESP --> PI[Raspberry Pi / ALCU Core]
-```
+<div align="center">
+
+<img src="docs/visuals/architecture.svg" width="100%" alt="SENSOR & I/O NODE animated architecture diagram"/>
+
+</div>
 
 ## Serial protocol
 
