@@ -38,30 +38,11 @@ These are architecture targets. No server implementation is currently present in
 
 ## System position
 
-```mermaid
-flowchart TB
-  subgraph Apps
-    W[Web]
-    A[Android]
-    D[Windows]
-    X[Alexa bridge]
-  end
-  API[Authenticated REST API]
-  WS[WebSocket event service]
-  CORE[ALCU command + state core]
-  DB[(Local configuration / history)]
-  MQ[MQTT broker adapter]
-  W --> API
-  A --> API
-  D --> API
-  X --> API
-  API --> CORE
-  WS <--> CORE
-  CORE <--> DB
-  CORE <--> MQ
-  MQ <--> E32[ESP32 LED engine]
-  MQ <--> E8266[ESP8266 gateway]
-```
+<div align="center">
+
+<img src="docs/visuals/architecture.svg" width="100%" alt="HYPER HDR CORE animated architecture diagram"/>
+
+</div>
 
 ## API contract
 
