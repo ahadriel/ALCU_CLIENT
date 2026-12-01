@@ -59,7 +59,7 @@ The ESP8266 publishes validated bridge data to the versioned `alcu/v1` topic nam
 
 ## Current status
 
-![Status](https://img.shields.io/badge/STATUS-Architecture defined-Firmware source pending</badge>
+**Status:** Architecture defined — implementation pending
 
 This branch currently has no NodeMCU firmware project or compiled gateway. The future implementation should add a board/toolchain manifest, pinned dependencies, UART parser, MQTT adapter, reconnect strategy and hardware test procedure.
 
