@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,100:10172A&height=190&section=header&text=ALCU%20%E2%80%A2%20HYPER%20HDR&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36" width="100%" alt="ALCU • HYPER HDR"/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=00D9FF&center=true&vCenter=true&width=760&lines=A%20distributed%20lighting%20platform%2C%20built%20one%20layer%20at%20a%20time.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS )](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=00D9FF&center=true&vCenter=true&width=760&lines=A%20distributed%20lighting%20platform%2C%20built%20one%20layer%20at%20a%20time.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS)](https://git.io/typing-svg)
 
 </div>
 
@@ -47,7 +47,7 @@ flowchart TB
 
 | Component | Responsibility |
 |---|---|
-| Raspberry Pi 4B · Raspberry Pi OS / CasaOS · Ethernet | Local coordinator, API, state, scenes and integrations |
+| Raspberry Pi 4B-Raspberry Pi OS / CasaOS-Ethernet | Local coordinator, API, state, scenes and integrations |
 | ESP32-WROOM-32 | Drives both independent WS2812B ceiling and TV zones |
 | NodeMCU ESP8266 | Peripheral gateway and UNO bridge |
 | Arduino UNO | Sensor and auxiliary I/O endpoint |
