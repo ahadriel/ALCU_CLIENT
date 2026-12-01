@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:22C55E,100:10172A&height=190&section=header&text=ALCU%20%E2%80%A2%20ESP8266%20GATEWAY&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36" width="100%" alt="ALCU • ESP8266 GATEWAY"/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=22C55E&center=true&vCenter=true&width=760&lines=The%20bridge%20between%20network%20control%20and%20physical%20peripherals.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS )](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=22C55E&center=true&vCenter=true&width=760&lines=The%20bridge%20between%20network%20control%20and%20physical%20peripherals.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS)](https://git.io/typing-svg)
 
 </div>
 
@@ -59,10 +59,10 @@ The ESP8266 publishes validated bridge data to the versioned `alcu/v1` topic nam
 
 ## Current status
 
-<badge>Architecture defined · Firmware source pending</badge>
+![Status](https://img.shields.io/badge/STATUS-Architecture defined-Firmware source pending</badge>
 
 This branch currently has no NodeMCU firmware project or compiled gateway. The future implementation should add a board/toolchain manifest, pinned dependencies, UART parser, MQTT adapter, reconnect strategy and hardware test procedure.
 
 See [Protocol v1](docs/PROTOCOL-V1.md) for message framing and [Hardware & Communication](docs/HARDWARE-COMMUNICATION.md) for the planned links.
 
-<div align="center">**ESP8266 / PERIPHERAL GATEWAY** · *Small bridge. Big system.*</div>
+<div align="center">**ESP8266 / PERIPHERAL GATEWAY**-*Small bridge. Big system.*</div>
