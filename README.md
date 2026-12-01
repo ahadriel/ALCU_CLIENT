@@ -80,7 +80,7 @@ The exact GPIO assignments, pixel counts, power injection layout, wire/fuse sizi
 
 ## Current status
 
-![Status](https://img.shields.io/badge/STATUS-Architecture defined-Firmware source pending</badge>
+**Status:** Architecture defined — implementation pending
 
 This branch currently carries the shared client/docs scaffold, not a buildable ESP32 firmware project. A future implementation should add its PlatformIO or Arduino project manifest, pinned libraries, board configuration, firmware source and bench-test instructions.
 
