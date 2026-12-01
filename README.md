@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0EA5E9,100:10172A&height=190&section=header&text=ALCU%20%E2%80%A2%20HYPER%20HDR%20CORE&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36" width="100%" alt="ALCU • HYPER HDR CORE"/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=0EA5E9&center=true&vCenter=true&width=760&lines=The%20local%20coordinator%20behind%20every%20control%20surface.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS )](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=0EA5E9&center=true&vCenter=true&width=760&lines=The%20local%20coordinator%20behind%20every%20control%20surface.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS)](https://git.io/typing-svg)
 
 </div>
 
@@ -99,10 +99,10 @@ A request must not be reported as completed merely because it was accepted by th
 
 ## Current status
 
-<badge>Architecture defined · Server source pending</badge>
+![Status](https://img.shields.io/badge/STATUS-Architecture defined-Server source pending</badge>
 
 This branch currently has no API server, database schema, service manifest or MQTT broker integration. A future implementation should include reproducible installation/deployment instructions and tests that validate the shared protocol.
 
 See [Protocol v1](docs/PROTOCOL-V1.md) and [Platform Architecture](docs/PLATFORM-ARCHITECTURE.md).
 
-<div align="center">**HYPER HDR CORE** · *Local first. Coordinated everywhere.*</div>
+<div align="center">**HYPER HDR CORE**-*Local first. Coordinated everywhere.*</div>
