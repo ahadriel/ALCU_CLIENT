@@ -56,6 +56,14 @@ git switch web-app
 
 Open `client/index.html` directly in a modern browser. There is currently no package install or build step.
 
+
+## System data path
+
+<div align="center">
+
+<img src="docs/visuals/architecture.svg" width="100%" alt="WEB CONTROL → CORE animated architecture diagram"/>
+
+</div>
 ## Planned connection to HYPER HDR Core
 
 The intended integration is:
