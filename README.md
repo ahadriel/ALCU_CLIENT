@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,100:10172A&height=190&section=header&text=ALCU%20%E2%80%A2%20WEB%20CONTROL&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36" width="100%" alt="ALCU • WEB CONTROL"/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=00D9FF&center=true&vCenter=true&width=760&lines=The%20browser%20cockpit%20for%20every%20lighting%20zone.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS )](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=00D9FF&center=true&vCenter=true&width=760&lines=The%20browser%20cockpit%20for%20every%20lighting%20zone.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS)](https://git.io/typing-svg)
 
 </div>
 
@@ -75,4 +75,4 @@ The browser app must not connect directly to device MQTT topics.
 - Clearly distinguish demo state from connected hardware state.
 - Keep API names and payloads aligned with [Protocol v1](docs/PROTOCOL-V1.md).
 
-<div align="center">**WEB CONTROL / ALCU** · *One dashboard. Two independent light zones.*</div>
+<div align="center">**WEB CONTROL / ALCU**-*One dashboard. Two independent light zones.*</div>
