@@ -21,27 +21,11 @@
 
 ## System at a glance
 
-```mermaid
-flowchart TB
-  subgraph Clients
-    WEB[Web dashboard]
-    AND[Android app]
-    WIN[Windows app]
-    ALEX[Alexa integration]
-  end
-  PI[Raspberry Pi 4B<br/>ALCU coordinator]
-  ESP32[ESP32-WROOM-32<br/>Ceiling + TV LED engine]
-  ESP8266[NodeMCU ESP8266<br/>Peripheral gateway]
-  UNO[Arduino UNO<br/>Sensors + auxiliary I/O]
-  WEB -->|REST + WebSocket| PI
-  AND -->|REST + WebSocket| PI
-  WIN -->|REST + WebSocket| PI
-  ALEX -->|Authenticated commands| PI
-  PI <-->|MQTT / optional UDP| ESP32
-  PI <-->|MQTT| ESP8266
-  ESP32 <-->|ESP-NOW, where validated| ESP8266
-  ESP8266 <-->|UART| UNO
-```
+<div align="center">
+
+<img src="docs/visuals/architecture.svg" width="100%" alt="ALCU SYSTEM TOPOLOGY animated architecture diagram"/>
+
+</div>
 
 ## Hardware baseline
 
