@@ -42,18 +42,11 @@ Do not assume a local bridge provides the same discovery or command support as a
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  A[Alexa request] --> BR[ALCU Alexa adapter]
-  BR --> AUTH[Account + permission checks]
-  AUTH --> API[HYPER HDR command API]
-  API --> PI[Raspberry Pi coordinator]
-  PI --> MQ[MQTT device layer]
-  MQ --> DEV[ALCU devices]
-  DEV --> PI
-  PI --> BR
-  BR --> A
-```
+<div align="center">
+
+<img src="docs/visuals/architecture.svg" width="100%" alt="VOICE CONTROL BRIDGE animated architecture diagram"/>
+
+</div>
 
 ## Command translation
 
