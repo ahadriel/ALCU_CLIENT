@@ -66,7 +66,7 @@ UNO logic is 5 V while ESP8266 logic is 3.3 V. The UNO TX → ESP8266 RX path ne
 
 ## Current status
 
-![Status](https://img.shields.io/badge/STATUS-Architecture defined-Firmware source pending</badge>
+**Status:** Architecture defined — implementation pending
 
 This branch currently contains no UNO sketch or board build configuration. The implementation should add a documented pin map, sensor drivers, non-blocking sampling, serial framing, validation and bench-test steps.
 
