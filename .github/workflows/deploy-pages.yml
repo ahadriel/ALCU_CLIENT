@@ -32,6 +32,10 @@ jobs:
         with:
           path: ./client
 
+      # GitHub's artifact metadata can take a moment to become available to deploy-pages.
+      - name: Wait for Pages artifact registration
+        run: sleep 10
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
