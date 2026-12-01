@@ -43,17 +43,11 @@ These are target modules; they are not yet present as firmware source in this br
 
 ## Intended data path
 
-```mermaid
-flowchart LR
-  PI[Raspberry Pi / MQTT] --> RX[Command receiver]
-  RX --> VAL[Protocol + range validation]
-  VAL --> Z[Ceiling / TV zone manager]
-  Z --> FX[Local effect engine]
-  FX --> MAP[Spatial pixel mapper]
-  MAP --> OUT[WS2812B outputs]
-  OUT --> TEL[State + telemetry]
-  TEL --> PI
-```
+<div align="center">
+
+<img src="docs/visuals/architecture.svg" width="100%" alt="ESP32 PIXEL ENGINE animated architecture diagram"/>
+
+</div>
 
 ## Communication contract
 
