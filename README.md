@@ -31,15 +31,11 @@ The ESP8266 is a transport and peripheral gateway—not the primary LED renderer
 
 ## Intended data path
 
-```mermaid
-flowchart LR
-  UNO[Arduino UNO] <-->|UART frames| UART[Serial parser]
-  UART --> VALID[Validate + normalize]
-  VALID --> MQTT[MQTT gateway]
-  MQTT <--> PI[Raspberry Pi / ALCU Core]
-  ESP32[ESP32 LED engine] <-->|Optional ESP-NOW| PEER[Peer link]
-  PEER --- MQTT
-```
+<div align="center">
+
+<img src="docs/visuals/architecture.svg" width="100%" alt="PERIPHERAL GATEWAY animated architecture diagram"/>
+
+</div>
 
 ## UART contract
 
