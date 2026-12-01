@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:F59E0B,100:10172A&height=190&section=header&text=ALCU%20%E2%80%A2%20UNO%20SENSOR%20NODE&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36" width="100%" alt="ALCU • UNO SENSOR NODE"/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=F59E0B&center=true&vCenter=true&width=760&lines=A%20focused%20I%2FO%20controller%20for%20sensors%20and%20auxiliary%20hardware.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS )](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=F59E0B&center=true&vCenter=true&width=760&lines=A%20focused%20I%2FO%20controller%20for%20sensors%20and%20auxiliary%20hardware.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS)](https://git.io/typing-svg)
 
 </div>
 
@@ -66,10 +66,10 @@ UNO logic is 5 V while ESP8266 logic is 3.3 V. The UNO TX → ESP8266 RX path ne
 
 ## Current status
 
-<badge>Architecture defined · Firmware source pending</badge>
+![Status](https://img.shields.io/badge/STATUS-Architecture defined-Firmware source pending</badge>
 
 This branch currently contains no UNO sketch or board build configuration. The implementation should add a documented pin map, sensor drivers, non-blocking sampling, serial framing, validation and bench-test steps.
 
 See [Protocol v1](docs/PROTOCOL-V1.md).
 
-<div align="center">**UNO / SENSOR NODE** · *Measure clearly. Report reliably.*</div>
+<div align="center">**UNO / SENSOR NODE**-*Measure clearly. Report reliably.*</div>
