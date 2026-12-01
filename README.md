@@ -31,15 +31,11 @@ Provide a mobile-first control surface for the same ALCU system exposed by the w
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  UI[Android UI] --> VM[App state / view models]
-  VM --> API[Authenticated REST client]
-  VM <--> WS[WebSocket state stream]
-  API --> PI[Raspberry Pi / HYPER HDR Core]
-  WS <--> PI
-  PI --> MQTT[MQTT device layer]
-```
+<div align="center">
+
+<img src="docs/visuals/architecture.svg" width="100%" alt="ANDROID CLIENT animated architecture diagram"/>
+
+</div>
 
 The app communicates with the Pi using the shared `/api/v1` REST API and `/ws/v1` WebSocket contract. It must not publish directly to device MQTT topics.
 
