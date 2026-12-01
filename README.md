@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:A855F7,100:10172A&height=190&section=header&text=ALCU%20%E2%80%A2%20ESP32%20LED%20ENGINE&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36" width="100%" alt="ALCU • ESP32 LED ENGINE"/>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=A855F7&center=true&vCenter=true&width=760&lines=Two%20lighting%20zones.%20One%20real-time%20pixel%20renderer.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS )](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=A855F7&center=true&vCenter=true&width=760&lines=Two%20lighting%20zones.%20One%20real-time%20pixel%20renderer.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS)](https://git.io/typing-svg)
 
 </div>
 
@@ -80,8 +80,8 @@ The exact GPIO assignments, pixel counts, power injection layout, wire/fuse sizi
 
 ## Current status
 
-<badge>Architecture defined · Firmware source pending</badge>
+![Status](https://img.shields.io/badge/STATUS-Architecture defined-Firmware source pending</badge>
 
 This branch currently carries the shared client/docs scaffold, not a buildable ESP32 firmware project. A future implementation should add its PlatformIO or Arduino project manifest, pinned libraries, board configuration, firmware source and bench-test instructions.
 
-<div align="center">**ESP32 / PIXEL ENGINE** · *Render locally. Recover gracefully.*</div>
+<div align="center">**ESP32 / PIXEL ENGINE**-*Render locally. Recover gracefully.*</div>
