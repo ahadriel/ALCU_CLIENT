@@ -99,7 +99,7 @@ A request must not be reported as completed merely because it was accepted by th
 
 ## Current status
 
-![Status](https://img.shields.io/badge/STATUS-Architecture defined-Server source pending</badge>
+**Status:** Architecture defined — implementation pending
 
 This branch currently has no API server, database schema, service manifest or MQTT broker integration. A future implementation should include reproducible installation/deployment instructions and tests that validate the shared protocol.
 
