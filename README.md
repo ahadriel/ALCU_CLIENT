@@ -31,15 +31,11 @@ Bring the ALCU control experience to Windows while keeping all device logic cent
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  UI[Windows desktop UI] --> APP[Application state]
-  APP --> API[REST API client]
-  APP <--> WS[WebSocket client]
-  API --> PI[Raspberry Pi / HYPER HDR Core]
-  WS <--> PI
-  PI --> DEV[Device network]
-```
+<div align="center">
+
+<img src="docs/visuals/architecture.svg" width="100%" alt="WINDOWS CLIENT animated architecture diagram"/>
+
+</div>
 
 ## Planned software layers
 
