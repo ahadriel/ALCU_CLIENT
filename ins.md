@@ -13,7 +13,7 @@
 | Total LEDs | 480 |
 | Lighting processor | Raspberry Pi 4B (8 GB) |
 | Ambient-light software | Hyperion.NG |
-| ESP32 address used during setup | `192.168.29.228` |
+| ESP32 address used during setup | `192.xxx.xx.xxx` |
 | Previous software | HyperHDR was removed; this build uses Hyperion.NG |
 
 **Important:** The TV strip has been identified successfully through Hyperion and WLED. That confirms the Hyperion-to-WLED connection and LED mapping. A complete HDMI-source-to-TV-lighting test, and the ceiling colour-following bridge, are separate verification steps and must not be treated as completed until tested.
