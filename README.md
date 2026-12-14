@@ -1,97 +1,147 @@
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,100:10172A&height=190&section=header&text=ALCU%20%E2%80%A2%20HYPER%20HDR&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=36" width="100%" alt="ALCU • HYPER HDR"/>
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=17&duration=2800&pause=800&color=00D9FF&center=true&vCenter=true&width=760&lines=A%20distributed%20lighting%20platform%2C%20built%20one%20layer%20at%20a%20time.;AMBIENT%20LIGHTING%20CONTROL%20%E2%80%A2%20LOCAL%20FIRST;ONE%20ECOSYSTEM%20%E2%80%A2%20NINE%20SOFTWARE%20TRACKS)](https://git.io/typing-svg)
-
-</div>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/PROJECT-ALCU-10172A?style=for-the-badge&logo=github&logoColor=white"/>
-  <img src="https://img.shields.io/badge/ARCHITECTURE-DISTRIBUTED-10172A?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/PROTOCOL-v1%20DRAFT-10172A?style=for-the-badge"/>
-</p>
-
 # ALCU — Ambient Lighting Control Unit
 
-**ALCU** is a local-first, distributed ambient-lighting platform. Its HYPER HDR architecture separates the user interfaces, coordinator, LED renderer and peripheral controllers so each part can evolve independently.
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,100:10172A&height=180&section=header&text=ALCU&fontSize=54&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38" width="100%" alt="ALCU — Ambient Lighting Control Unit" />
+</p>
 
-> [!IMPORTANT]
-> **Repository status:** this repository currently contains the browser UI prototype, shared architecture/protocol documentation and CI/deployment scaffolding. The platform-specific firmware, server and native-app implementations are not yet present. The branch descriptions below define their intended responsibilities, not completed features.
+<p align="center">
+  <strong>YOUR SPACE. YOUR LIGHT. YOUR CONTROL.</strong><br />
+  A local-first control-surface concept for a multi-zone ambient lighting system.
+</p>
 
-## System at a glance
+<p align="center">
+  <img src="https://img.shields.io/badge/status-UI%20prototype-00A6C7?style=for-the-badge" alt="UI prototype" />
+  <img src="https://img.shields.io/badge/platform-web-10172A?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Web" />
+  <img src="https://img.shields.io/badge/dependencies-none-10172A?style=for-the-badge" alt="No dependencies" />
+</p>
 
-<div align="center">
+## What is ALCU?
 
-<img src="docs/visuals/architecture.svg" width="100%" alt="ALCU SYSTEM TOPOLOGY animated architecture diagram"/>
+**ALCU (Ambient Lighting Control Unit)** is the planned control interface for an ambient-lighting setup built around independently controllable lighting zones. The long-term goal is one clean interface for lighting, scenes, LED layout planning, synchronization and connected devices.
 
-</div>
+This repository currently contains the **front-end concept/prototype**. It is a static browser application; it does not yet send commands to WLED, Hyperion, an ESP32, or a Raspberry Pi server.
 
-## Hardware baseline
+## Current project status
 
-| Component | Responsibility |
+| Area | Current state |
 |---|---|
-| Raspberry Pi 4B-Raspberry Pi OS / CasaOS-Ethernet | Local coordinator, API, state, scenes and integrations |
-| ESP32-WROOM-32 | Drives both independent WS2812B ceiling and TV zones |
-| NodeMCU ESP8266 | Peripheral gateway and UNO bridge |
-| Arduino UNO | Sensor and auxiliary I/O endpoint |
-| WS2812B strips | Addressable ceiling and TV lighting |
+| Browser dashboard | Prototype implemented |
+| Live-control screen | Local visual preview only |
+| Scene studio | Preview palettes; scene persistence is not implemented |
+| LED mapping studio | Visual layout scaffold; no saved pixel map |
+| Sync engine | UI concept only; no bridge connected |
+| Device manager | Planned topology displayed as demo data |
+| Feature Lab | 300-item feature catalogue; selections saved in this browser |
+| WLED / Hyperion connection | Not implemented in this client |
+| Raspberry Pi backend / API | Not included in this repository |
 
-## Branch map
+> [!NOTE]
+> A control shown in the interface is not necessarily a working hardware feature. The prototype deliberately labels simulated and planned areas. Do not treat demo indicators as live device status.
 
-| Branch | Software component | Responsibility |
-|---|---|---|
-| `main` | Integration baseline | Shared contracts, architecture, CI and release coordination |
-| `web-app` | Browser dashboard | Responsive lighting control UI |
-| `android-apk` | Android client | Native mobile control app and APK packaging |
-| `windows-exe` | Windows client | Desktop control app and EXE packaging |
-| `rpi-server` | HYPER HDR Core | Local API, WebSocket, MQTT coordination and state |
-| `esp32-firmware` | LED engine | Ceiling/TV rendering, effects and device telemetry |
-| `esp8266-firmware` | Peripheral gateway | Peripheral events and UNO UART transport |
-| `uno-firmware` | Sensor controller | Sensor sampling and auxiliary I/O |
-| `alexa-integration` | Voice bridge | Alexa capability mapping into the server command layer |
+## Screens in the prototype
 
-## Shared protocol
+- **Overview** — project overview, status cards and quick scene previews.
+- **Live control** — colour, brightness and effect controls for the on-screen preview.
+- **LED mapping** — draft layouts for the ceiling and TV LED runs.
+- **Scene studio** — preview scene palettes such as Midnight Drive, Aurora, Cinema and Focus.
+- **Sync engine** — concept modes for independent zones and cross-zone colour coordination.
+- **Devices** — planned controller topology.
+- **Feature Lab** — search and filter the feature catalogue, then save a personal build list in browser local storage.
 
-All tracks align to [ALCU Protocol v1](docs/PROTOCOL-V1.md). The current draft defines:
+## Intended hardware layout
 
-- MQTT topics and a versioned JSON message envelope
-- Authenticated REST commands and WebSocket state events
-- Canonical zone commands for power, brightness, colour, colour temperature, effects and configuration
-- ESP8266 ↔ UNO newline-delimited UART frames
-- Device capability declarations, acknowledgements, reconnect and validation rules
+The current physical lighting build is planned around one ESP32-WROOM-32 running WLED and two WS2812B outputs:
 
-See [Platform Architecture](docs/PLATFORM-ARCHITECTURE.md) and [Hardware & Communication](docs/HARDWARE-COMMUNICATION.md).
+| Zone | LED count | ESP32 data pin | Intended role |
+|---|---:|---:|---|
+| TV perimeter | 180 | GPIO 17 | Screen-reactive ambient lighting through Hyperion |
+| Ceiling | 300 | GPIO 16 | Independent ambient zone; future coordinated colour output |
+| **Total** | **480** | — | Two independently addressed zones |
 
-## Run the current web prototype
+The Raspberry Pi 4B is the host for the local lighting software. The current working software direction is **WLED + Hyperion.NG**. The ceiling-colour coordination method is still being developed and tested.
 
-No build tools or dependencies are required:
+These hardware details describe the project build, **not a live integration in this web client**.
 
-1. Clone the repository.
+## Repository structure
+
+```text
+ALCU_CLIENT/
+├── client/
+│   ├── index.html       # Main application layout and views
+│   ├── styles.css       # Visual design and responsive styling
+│   ├── app.js           # Navigation and prototype interactions
+│   └── features.js      # Feature Lab catalogue
+├── docs/
+│   ├── HARDWARE-COMMUNICATION.md
+│   ├── PLATFORM-ARCHITECTURE.md
+│   ├── PROTOCOL-V1.md
+│   └── visuals/
+└── README.md
+```
+
+## Run locally
+
+No package manager, build step or framework installation is required for the current prototype.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/ahadriel/ALCU_CLIENT.git
+   cd ALCU_CLIENT
+   ```
 2. Open `client/index.html` in a modern browser.
 
-The current UI uses simulated local state. It does **not** connect to MQTT, the Pi server or physical LEDs yet.
+If your browser restricts local-file behaviour, start a simple local web server from the repository root:
 
-## Development workflow
+```bash
+python -m http.server 8000
+```
 
-1. Work in the branch that owns the component.
-2. Keep shared payloads and command names compatible with `docs/PROTOCOL-V1.md`.
-3. Add component-specific source, tests and build instructions to that branch.
-4. Open a pull request into `main`.
-5. Validate the integrated system before calling a feature production-ready.
+Then open [http://localhost:8000/client/](http://localhost:8000/client/).
 
-## Engineering principles
+## GitHub Pages
 
-- Local control should remain useful without external cloud services.
-- Clients talk to the Pi API; they do not publish directly to device topics.
-- The ESP32 remains responsible for rendering ordinary effects locally.
-- Capabilities are advertised by devices, never assumed by the UI.
-- Secrets stay out of Git; commands are authenticated, validated and acknowledged.
-- Electrical design, power limits, fusing and signal integrity must be verified independently of software.
+The application entry point is **`client/index.html`**. If publishing with GitHub Pages, configure the Pages source/workflow to publish the `client/` directory (not the repository root). Check the Actions run after deployment; a successful workflow should publish a Pages artifact and provide the deployed URL.
 
-<div align="center">
+## Technology
 
-**ALCU / HYPER HDR**  
-*Your room. Your light. Your control.*
+- HTML
+- CSS
+- Vanilla JavaScript
+- Browser `localStorage` for the Feature Lab selection list
+- Google Fonts: DM Sans and Space Grotesk
 
-</div>
+There is no framework or package installation required by the current client.
+
+## Development notes
+
+- Keep the ALCU identity and visual language consistent.
+- Keep prototype behaviour clearly separated from real device control.
+- Do not add fake online/offline states or imply that a device command succeeded when no backend is connected.
+- When a backend is introduced, document its API contract, authentication, connection lifecycle and error handling before wiring controls to it.
+- Keep credentials, Wi-Fi passwords, API tokens and other secrets out of the repository.
+- Validate electrical ratings, power distribution and wiring independently of the user interface.
+
+## Architecture and planning documents
+
+The repository also contains broader platform planning documents:
+
+- [Platform architecture](docs/PLATFORM-ARCHITECTURE.md)
+- [Hardware and communication](docs/HARDWARE-COMMUNICATION.md)
+- [Protocol v1 draft](docs/PROTOCOL-V1.md)
+
+These documents describe the wider planned platform. They should not be read as proof that every described service, protocol or device integration is already implemented in this client.
+
+## Roadmap
+
+1. Refine the responsive ALCU dashboard and its two-zone visual model.
+2. Finalise the local control API and connection model.
+3. Add a real WLED control adapter with clear connection/error states.
+4. Integrate Hyperion status and TV ambient-light controls where supported.
+5. Implement the ceiling-colour coordination bridge and test both zones together.
+6. Replace demo device data with actual discovery and telemetry.
+7. Add persistent scenes, LED mapping and configuration.
+
+## Project
+
+**ALCU — Ambient Lighting Control Unit**  
+*Your space. Your light. Your control.*
